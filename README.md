@@ -26,7 +26,7 @@ A lightweight OpenGL model viewer written in C++ with SDL2 and GLAD.
 1. Clone and initialize submodules:
 
    ```bash
-   git clone <your-fork-or-repo-url>
+   git clone https://github.com/rhighs/modelview
    cd modelview
    git submodule update --init --recursive
    ```

@@ -133,7 +133,7 @@ struct DemoSceneState {
 };
 
 static void init_demo_scene(DemoSceneState *state, u32 win_width, u32 win_height) {
-    glm::vec3 camera_pos = { 0.0f, 0.0f, 3.0f };
+    glm::vec3 camera_pos = { 0.0f, 9.5f, 36.0f };
 
     String obj_model_filepath = String("./res/models/lambo/lambo.obj");
     String obj_path = Loader::resolve_filepath(obj_model_filepath.raw());
@@ -155,6 +155,7 @@ static void init_demo_scene(DemoSceneState *state, u32 win_width, u32 win_height
 
     state->renderer = rdr_init(&state->camera, win_width, win_height);
     camera_init(state->renderer.camera, camera_pos);
+    camera_update_direction(state->renderer.camera, 0.0f, 100.0f); // 10 degrees down, at the car
 
     const f32 light_x = std::cos(SDL_GetTicks()/1000.0f) * 1.0f;
     const f32 light_z = std::sin(SDL_GetTicks()/1000.0f) * 1.0f;
@@ -274,7 +275,7 @@ int main(int argc, char *argv[]) {
         }
 
         ImGui_ImplOpenGL3_NewFrame();
-        ImGui_ImplSDL2_NewFrame(mainwindow);
+        ImGui_ImplSDL2_NewFrame();
         ImGui::NewFrame();
 
         ImGui::Begin("Debug");

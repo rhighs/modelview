@@ -10,7 +10,7 @@ void camera_init(Camera *camera, glm::vec3 pos) {
     camera->front = { 0.0f, 0.0f, -1.0f };
     camera->sens = __CAMERA_DEFAULT_SENS;
     camera->speed = __CAMERA_DEFAULT_SPEED;
-    camera->yaw = 0.0f;
+    camera->yaw = -90.0f; // looks down -z, same as front
     camera->pitch = 0.0f;
     camera->z_near = 0.1f;
     camera->z_far = 1000.0f;
