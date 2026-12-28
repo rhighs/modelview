@@ -155,7 +155,7 @@ static void init_demo_scene(DemoSceneState *state, u32 win_width, u32 win_height
 
     state->renderer = rdr_init(&state->camera, win_width, win_height);
     camera_init(state->renderer.camera, camera_pos);
-    camera_update_direction(state->renderer.camera, 0.0f, 100.0f); // 10 degrees down, at the car
+    camera_update_direction(state->renderer.camera, 0.0f, 100.0f);
 
     const f32 light_x = std::cos(SDL_GetTicks()/1000.0f) * 1.0f;
     const f32 light_z = std::sin(SDL_GetTicks()/1000.0f) * 1.0f;
