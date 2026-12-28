@@ -119,7 +119,7 @@ void main() {
         result += compute_dir_light(dir_light, norm) * dir_light.intensity;
     }
 
-    vec4 texture_color = texture2D(tex, tex_coords);
+    vec4 texture_color = texture(tex, tex_coords);
     FragColor = (texture_color * vec4(result, 1.0));
 }
 
